@@ -3,70 +3,98 @@
 /*
  * Design tokens. Every color in the app comes from here, so swapping in the
  * club brand kit later means editing this block only.
+ * Palette follows the "Control center" reference: cool off-white canvas, navy ink,
+ * frosted-glass sidebar, pastel chart colors.
  */
 :root {
-  --bg: #fbfbfa;
+  --canvas: #f5f6f8; /* page behind everything */
+  --bg: #f7f8fa; /* main content area */
   --surface: #ffffff;
-  --subtle: #f4f4f2;
-  --line: #e7e6e2;
-  --line-strong: #d6d5cf;
-  --text: #1c1c1a;
-  --muted: #6c6b66;
-  --faint: #9a9993;
+  --subtle: #eef0f3;
+  --line: #e6e8ec;
+  --line-strong: #d5d8de;
+  --text: #232838; /* navy ink for headings and numbers */
+  --body: #3b4152;
+  --muted: #5f6577;
+  --faint: #959aa8;
 
-  --accent: #4f46e5;
-  --accent-hover: #4338ca;
-  --accent-soft: #eef0ff;
-  --accent-text: #3730a3;
+  --accent: #3d5bd9;
+  --accent-hover: #3249b8;
+  --accent-soft: #eaeefc;
+  --accent-text: #243a8f;
   --on-accent: #ffffff;
 
   --ok: #15803d;
-  --ok-soft: #e9f7ee;
-  --warn: #b45309;
-  --warn-soft: #fdf3e2;
-  --bad: #b91c1c;
-  --bad-soft: #fdecec;
+  --ok-soft: #e7f6ec;
+  --warn: #a16207;
+  --warn-soft: #fbf3dc;
+  --bad: #b4232c;
+  --bad-soft: #fbe9ea;
 
-  --shadow: 0 1px 2px rgb(20 20 18 / 0.04), 0 1px 1px rgb(20 20 18 / 0.03);
-  --shadow-lg: 0 12px 32px -8px rgb(20 20 18 / 0.18), 0 2px 6px rgb(20 20 18 / 0.06);
+  /* Chart series (pastel, as in the reference) */
+  --series-1: #6cb0f0;
+  --series-2: #f1e07f;
+  --series-3: #eec3c9;
+
+  /* Frosted-glass sidebar */
+  --glass-from: rgb(255 255 255 / 0.72);
+  --glass-to: rgb(236 239 245 / 0.62);
+  --glass-edge: rgb(255 255 255 / 0.9);
+  --glass-active: #ffffff;
+
+  --shadow: 0 1px 2px rgb(30 35 55 / 0.04), 0 2px 8px -2px rgb(30 35 55 / 0.05);
+  --shadow-lg: 0 16px 40px -12px rgb(30 35 55 / 0.22), 0 2px 6px rgb(30 35 55 / 0.06);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #111110;
-    --surface: #181817;
-    --subtle: #1f1f1d;
-    --line: #2a2a27;
-    --line-strong: #383834;
-    --text: #ededeb;
-    --muted: #a09f99;
-    --faint: #6f6e69;
+    --canvas: #0e1014;
+    --bg: #121419;
+    --surface: #191c22;
+    --subtle: #20242c;
+    --line: #262a33;
+    --line-strong: #343945;
+    --text: #eceef3;
+    --body: #cfd3dc;
+    --muted: #a3a8b6;
+    --faint: #6e7381;
 
-    --accent: #818cf8;
-    --accent-hover: #a5b4fc;
-    --accent-soft: #23243f;
-    --accent-text: #c7d2fe;
-    --on-accent: #111110;
+    --accent: #8ea2ff;
+    --accent-hover: #b1bfff;
+    --accent-soft: #1f2640;
+    --accent-text: #c7d0ff;
+    --on-accent: #10131a;
 
     --ok: #4ade80;
-    --ok-soft: #14281b;
-    --warn: #fbbf24;
-    --warn-soft: #2d2412;
-    --bad: #f87171;
-    --bad-soft: #2f1616;
+    --ok-soft: #13261a;
+    --warn: #f5c451;
+    --warn-soft: #2b2412;
+    --bad: #f58a8f;
+    --bad-soft: #2e1719;
 
-    --shadow: 0 1px 2px rgb(0 0 0 / 0.3);
-    --shadow-lg: 0 12px 32px -8px rgb(0 0 0 / 0.6);
+    --series-1: #5a9ee0;
+    --series-2: #d9c561;
+    --series-3: #c98f98;
+
+    --glass-from: rgb(30 33 41 / 0.72);
+    --glass-to: rgb(20 22 28 / 0.6);
+    --glass-edge: rgb(255 255 255 / 0.06);
+    --glass-active: rgb(255 255 255 / 0.08);
+
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.35);
+    --shadow-lg: 0 16px 40px -12px rgb(0 0 0 / 0.7);
   }
 }
 
 @theme inline {
+  --color-canvas: var(--canvas);
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-subtle: var(--subtle);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
   --color-text: var(--text);
+  --color-body: var(--body);
   --color-muted: var(--muted);
   --color-faint: var(--faint);
   --color-accent: var(--accent);
@@ -80,6 +108,10 @@
   --color-warn-soft: var(--warn-soft);
   --color-bad: var(--bad);
   --color-bad-soft: var(--bad-soft);
+  --color-series-1: var(--series-1);
+  --color-series-2: var(--series-2);
+  --color-series-3: var(--series-3);
+  --color-glass-active: var(--glass-active);
   --shadow-card: var(--shadow);
   --shadow-pop: var(--shadow-lg);
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -89,12 +121,19 @@ html {
   color-scheme: light dark;
 }
 body {
-  background: var(--bg);
-  color: var(--text);
+  background: var(--canvas);
+  color: var(--body);
   font-family: var(--font-sans);
   font-size: 14.5px;
   line-height: 1.5;
+  /* Inter's optical sizes: large text picks up the tighter Display cut automatically. */
+  font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+h3 {
+  color: var(--text);
 }
 ::selection {
   background: var(--accent-soft);
@@ -103,4 +142,26 @@ body {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
   border-radius: 6px;
+}
+
+/* Frosted-glass sidebar. The soft color washes behind it are what the blur picks up. */
+.glass {
+  background: linear-gradient(165deg, var(--glass-from), var(--glass-to));
+  backdrop-filter: blur(28px) saturate(1.6);
+  -webkit-backdrop-filter: blur(28px) saturate(1.6);
+  box-shadow: inset -1px 0 0 var(--glass-edge), 1px 0 0 var(--line);
+}
+.canvas-wash {
+  background:
+    radial-gradient(40rem 30rem at -10% -10%, rgb(173 190 235 / 0.35), transparent 60%),
+    radial-gradient(30rem 30rem at 10% 110%, rgb(214 200 240 / 0.3), transparent 60%),
+    var(--canvas);
+}
+@media (prefers-color-scheme: dark) {
+  .canvas-wash {
+    background:
+      radial-gradient(40rem 30rem at -10% -10%, rgb(70 90 160 / 0.25), transparent 60%),
+      radial-gradient(30rem 30rem at 10% 110%, rgb(110 80 160 / 0.18), transparent 60%),
+      var(--canvas);
+  }
 }

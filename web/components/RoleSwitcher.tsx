@@ -15,7 +15,7 @@ export function RoleSwitcher({ role, compact = false }: { role: RoleKey; compact
       className={
         compact
           ? "relative flex items-center"
-          : "relative flex items-center gap-2.5 rounded-lg border border-line bg-surface px-2.5 py-2 shadow-card hover:border-line-strong"
+          : "relative flex items-center gap-2.5 rounded-xl bg-glass-active px-2.5 py-2 shadow-card"
       }
       style={{ opacity: pending ? 0.6 : 1 }}
     >

@@ -19,10 +19,10 @@ export function PageHeader({
   actions?: ReactNode;
 }) {
   return (
-    <header className="mb-7 flex flex-wrap items-start justify-between gap-4">
+    <header className="mb-6 flex flex-wrap items-start justify-between gap-4">
       <div className="min-w-0">
         <div className="flex items-center gap-2.5">
-          <h1 className="text-[22px] font-semibold tracking-tight">{title}</h1>
+          <h1 className="text-[22px] font-bold tracking-[-0.015em]">{title}</h1>
           {sample && <SampleBadge />}
         </div>
         {lead && <p className="mt-1 max-w-2xl text-muted">{lead}</p>}
@@ -106,7 +106,7 @@ export function RoleTag({ role }: { role: RoleKey | null }) {
 
 export function Card({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <div className={cx("rounded-xl border border-line bg-surface shadow-card", className)}>
+    <div className={cx("rounded-2xl border border-line/70 bg-surface shadow-card", className)}>
       {children}
     </div>
   );
@@ -114,10 +114,24 @@ export function Card({ children, className }: { children: ReactNode; className?:
 
 export function SectionTitle({ children, count }: { children: ReactNode; count?: number }) {
   return (
-    <h2 className="mb-3 flex items-center gap-2 text-[13px] font-semibold uppercase tracking-wide text-muted">
+    <h2 className="mb-3.5 flex items-center gap-2 text-[17px] font-bold tracking-[-0.01em]">
       {children}
-      {count !== undefined && <span className="font-normal text-faint">{count}</span>}
+      {count !== undefined && <span className="text-[14px] font-normal text-faint">{count}</span>}
     </h2>
+  );
+}
+
+/** Standard page padding inside the main column. */
+export function Page({ children, wide }: { children: ReactNode; wide?: boolean }) {
+  return <div className={cx("px-4 py-7 md:px-10 md:py-9", wide ? "max-w-[1320px]" : "max-w-[1120px]")}>{children}</div>;
+}
+
+/** Full-width band with a rule under it, like the sections of the Control center reference. */
+export function Band({ children, last }: { children: ReactNode; last?: boolean }) {
+  return (
+    <section className={cx(!last && "border-b border-line")}>
+      <div className="max-w-[1320px] px-4 py-8 md:px-10 md:py-9">{children}</div>
+    </section>
   );
 }
 
@@ -131,7 +145,7 @@ export function EmptyState({
   children?: ReactNode;
 }) {
   return (
-    <div className="flex flex-col items-center rounded-xl border border-dashed border-line-strong px-6 py-12 text-center">
+    <div className="flex flex-col items-center rounded-2xl border border-dashed border-line-strong px-6 py-12 text-center">
       {icon && <div className="mb-3 text-faint">{icon}</div>}
       <p className="font-medium">{title}</p>
       {children && <div className="mt-1 max-w-sm text-muted">{children}</div>}

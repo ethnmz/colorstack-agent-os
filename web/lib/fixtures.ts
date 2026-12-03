@@ -1,6 +1,6 @@
 // Sample data shown until the backend serves these endpoints (weeks 2 to 6).
 // Everything here is clearly labelled "Sample data" in the UI.
-import type { AgentActivity, Alert, Answer, Draft, RoleKey, ThisWeek } from "./types";
+import type { AgentActivity, Alert, Answer, AuditEntry, DailyActivity, Draft, RoleKey, ThisWeek } from "./types";
 
 const DAY = 86_400_000;
 // `hour` is club time (College Station, UTC-6 in winter).
@@ -152,3 +152,39 @@ export function sampleAnswer(question: string): Answer {
     ],
   };
 }
+
+// Small seeded random so the sample chart looks the same on every load.
+function seeded(seed: number) {
+  return () => {
+    seed = (seed * 1664525 + 1013904223) % 4294967296;
+    return seed / 4294967296;
+  };
+}
+
+export const sampleDailyActivity = (days = 90): DailyActivity[] => {
+  const rand = seeded(24);
+  return Array.from({ length: days }, (_, i) => {
+    const day = date(i - days + 1);
+    const weekday = new Date(`${day}T12:00:00Z`).getUTCDay();
+    // Meetings are on Sundays, so drafts spike Sunday to Tuesday.
+    const busy = weekday <= 2 ? 2.4 : 1;
+    const shipped = Math.max(1, Math.round(rand() * 4 * busy));
+    const waiting = rand() < 0.22 ? Math.round(1 + rand() * 2 * busy) : 0;
+    const rejected = rand() < 0.4 ? Math.round(1 + rand() * 1.5) : 0;
+    return { date: day, shipped, waiting, rejected };
+  });
+};
+
+export const sampleAudit = (): AuditEntry[] => [
+  { id: "l1", at: hoursAgo(0.4), actor: "chief_of_staff", action: "Drafted a Discord poll", detail: "Social date poll for the Secretary", model: "claude-sonnet-5-5", cost_usd: 0.0031 },
+  { id: "l2", at: hoursAgo(3), actor: "secretary", action: "Approved a calendar event", detail: "LeetRooms #4, Peterson 104" },
+  { id: "l3", at: hoursAgo(3.1), actor: "tech_chair", action: "Shipped to Google Calendar", detail: "LeetRooms #4" },
+  { id: "l4", at: hoursAgo(4), actor: "chief_of_staff", action: "Told the president", detail: "Resume review post waited 48 hours" },
+  { id: "l5", at: hoursAgo(5), actor: "tech_chair", action: "Drafted a Discord announcement", detail: "LeetRooms #4 announcement", model: "claude-sonnet-5-5", cost_usd: 0.0042 },
+  { id: "l6", at: hoursAgo(20), actor: "president", action: "Edited and approved a Notion entry", detail: "Venue form task" },
+  { id: "l7", at: hoursAgo(26), actor: "outreach_chair", action: "Flagged an inbox thread", detail: "Northwind Labs, unanswered 3 days" },
+  { id: "l8", at: hoursAgo(30), actor: "outreach_chair", action: "Drafted an email reply", detail: "Re: Resume review volunteers", model: "claude-sonnet-5-5", cost_usd: 0.0058 },
+  { id: "l9", at: hoursAgo(40), actor: "chief_of_staff", action: "Processed a meeting", detail: "Fall 26 #12: 3 decisions, 3 events, 10 tasks, 2 follow-ups", model: "claude-opus-5-5", cost_usd: 0.0412 },
+  { id: "l10", at: hoursAgo(41), actor: "chief_of_staff", action: "Read new pages into memory", detail: "4 Notion pages, 12 emails" },
+  { id: "l11", at: hoursAgo(70), actor: "treasurer", action: "Rejected a funding email draft", detail: "Spring kickoff request" },
+];

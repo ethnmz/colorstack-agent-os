@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronRight, ServerCrash, Sparkles } from "lucide-react";
-import { Badge, Card, EmptyState, PageHeader, RoleAvatar, cx } from "@/components/ui";
+import { Badge, Card, EmptyState, PageHeader, RoleAvatar, cx, Page } from "@/components/ui";
 import { getAgents, getDrafts, getThisWeek } from "@/lib/api";
 import { currentRole } from "@/lib/session";
 import { toolLabel } from "@/lib/tools";
@@ -15,13 +15,13 @@ export default async function Agents() {
 
   if (agents === null) {
     return (
-      <>
+      <Page>
         <PageHeader title="Agents" />
         <EmptyState icon={<ServerCrash size={28} />} title="Can't reach the backend">
           Start it with <code className="rounded bg-subtle px-1">uvicorn app.main:app --reload</code> and
           set <code className="rounded bg-subtle px-1">AGENT_OS_API_URL</code>.
         </EmptyState>
-      </>
+      </Page>
     );
   }
 
@@ -33,7 +33,7 @@ export default async function Agents() {
   const officers = agents.filter((a) => a.key !== "chief_of_staff");
 
   return (
-    <>
+    <Page>
       <PageHeader
         title="Agents"
         lead="One agent per officer role, all reading and writing the same club memory. The chief of staff turns each meeting into work and routes it between them."
@@ -118,6 +118,6 @@ export default async function Agents() {
           );
         })}
       </div>
-    </>
+    </Page>
   );
 }

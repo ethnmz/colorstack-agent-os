@@ -1,6 +1,6 @@
 # Agent OS web app
 
-Next.js App Router + Tailwind CSS v4. Four screens: This week, Approvals, Ask, Agents
+Next.js App Router + Tailwind CSS v4. Four screens: Overview, This week, Approvals, Recent activity, Ask, Agents
 (plus an agent detail page at `/agents/[key]`).
 
 ```

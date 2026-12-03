@@ -64,7 +64,7 @@ function AnswerCard({ answer, sample }: { answer: Answer; sample: boolean }) {
   );
 }
 
-export function AskPanel({ suggestions }: { suggestions: string[] }) {
+export function AskPanel({ suggestions, initialQuestion }: { suggestions: string[]; initialQuestion?: string }) {
   const [state, formAction, pending] = useActionState<AskState, FormData>(askQuestion, {
     answer: null,
     sample: false,
@@ -85,6 +85,10 @@ export function AskPanel({ suggestions }: { suggestions: string[] }) {
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
   }, [history.length, pending]);
+
+  useEffect(() => {
+    if (initialQuestion) askSuggested(initialQuestion);
+  }, [initialQuestion]); // eslint-disable-line react-hooks/exhaustive-deps
 
   function askSuggested(q: string) {
     setValue(q);

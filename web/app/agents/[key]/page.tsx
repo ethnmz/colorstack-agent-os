@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Lock } from "lucide-react";
-import { Badge, Card, PageHeader, RoleAvatar, SectionTitle, cx } from "@/components/ui";
+import { Badge, Card, PageHeader, RoleAvatar, SectionTitle, cx, Page } from "@/components/ui";
 import { getAgentActivity, getAgents, getDrafts, getThisWeek } from "@/lib/api";
 import { dueLabel, timeAgo } from "@/lib/format";
 import { isRoleKey, ROLES } from "@/lib/roles";
@@ -37,7 +37,7 @@ export default async function AgentPage({ params }: { params: Promise<{ key: str
   const waiting = drafts.data.filter((d) => d.status === "pending" && (isChief || d.owner_role === key));
 
   return (
-    <>
+    <Page>
       <Link href="/agents" className="mb-4 inline-flex items-center gap-1 text-[13px] text-muted hover:text-text">
         <ArrowLeft size={14} /> All agents
       </Link>
@@ -155,6 +155,6 @@ export default async function AgentPage({ params }: { params: Promise<{ key: str
           </section>
         </aside>
       </div>
-    </>
+    </Page>
   );
 }

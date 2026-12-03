@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Inbox } from "lucide-react";
 import { DraftList } from "@/components/DraftCard";
-import { EmptyState, PageHeader, cx } from "@/components/ui";
+import { EmptyState, PageHeader, cx, Page } from "@/components/ui";
 import { getDrafts } from "@/lib/api";
 import { ROLES } from "@/lib/roles";
 import { currentRole } from "@/lib/session";
@@ -25,7 +25,7 @@ export default async function Approvals({ searchParams }: { searchParams: Promis
     );
 
   return (
-    <>
+    <Page>
       <PageHeader
         title="Approvals"
         sample={sample}
@@ -52,6 +52,6 @@ export default async function Approvals({ searchParams }: { searchParams: Promis
           </EmptyState>
         }
       />
-    </>
+    </Page>
   );
 }

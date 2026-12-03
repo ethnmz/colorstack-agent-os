@@ -100,3 +100,22 @@ export type AgentActivity = {
 
 /** Every read returns where its data came from, so the UI can label sample data honestly. */
 export type Loaded<T> = { data: T; sample: boolean };
+
+/** Drafts per day, for the Overview chart. */
+export type DailyActivity = {
+  date: string; // YYYY-MM-DD
+  shipped: number;
+  waiting: number;
+  rejected: number;
+};
+
+/** One row of audit_log, as the Recent activity screen shows it. */
+export type AuditEntry = {
+  id: string;
+  at: string;
+  actor: RoleKey;
+  action: string;
+  detail?: string;
+  model?: string | null;
+  cost_usd?: number | null;
+};

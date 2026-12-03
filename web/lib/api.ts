@@ -6,6 +6,8 @@
 import "server-only";
 import {
   sampleActivity,
+  sampleAudit,
+  sampleDailyActivity,
   sampleAlerts,
   sampleAnswer,
   sampleDrafts,
@@ -16,6 +18,8 @@ import type {
   AgentActivity,
   Alert,
   Answer,
+  AuditEntry,
+  DailyActivity,
   Draft,
   Loaded,
   RoleKey,
@@ -89,6 +93,14 @@ export function getAlerts(role: RoleKey): Promise<Loaded<Alert[]>> {
 
 export function getAgentActivity(role: RoleKey): Promise<Loaded<AgentActivity[]>> {
   return load(`/api/agents/${role}/activity`, () => sampleActivity(role));
+}
+
+export function getDailyActivity(days = 90): Promise<Loaded<DailyActivity[]>> {
+  return load(`/api/activity/daily?days=${days}`, () => sampleDailyActivity(days));
+}
+
+export function getAudit(): Promise<Loaded<AuditEntry[]>> {
+  return load("/api/audit?limit=50", sampleAudit);
 }
 
 // Writes --------------------------------------------------------------------
