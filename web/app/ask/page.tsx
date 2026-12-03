@@ -1,12 +1,19 @@
-export default function Ask() {
+import type { Metadata } from "next";
+import { AskPanel } from "@/components/AskPanel";
+import { PageHeader, Page } from "@/components/ui";
+import { SUGGESTED_QUESTIONS } from "@/lib/fixtures";
+
+export const metadata: Metadata = { title: "Ask" };
+
+export default async function Ask({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
+  const { q } = await searchParams;
   return (
-    <>
-      <h1>Ask</h1>
-      <p className="lead">
-        Ask the club memory: who owns something, what was decided, who our contact is. Every answer
-        links to its source.
-      </p>
-      <div className="empty">Ask arrives in week 6.</div>
-    </>
+    <Page>
+      <PageHeader
+        title="Ask"
+        lead="Ask the club memory: who owns something, what was decided, who our contact is. Every answer links to its sources."
+      />
+      <AskPanel suggestions={SUGGESTED_QUESTIONS} initialQuestion={q} />
+    </Page>
   );
 }

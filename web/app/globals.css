@@ -1,43 +1,183 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens. Every color in the app comes from here, so swapping in the
+ * club brand kit later means editing this block only.
+ * Palette follows the "Control center" reference: cool off-white canvas, navy ink,
+ * frosted-glass sidebar, pastel chart colors.
+ */
 :root {
-  --bg: #ffffff;
-  --panel: #f6f6f4;
-  --text: #1d1d1b;
-  --muted: #6b6b66;
-  --line: #e3e3de;
-  --accent: #3b5bdb;
+  --canvas: #f5f6f8; /* page behind everything */
+  --bg: #f7f8fa; /* main content area */
+  --surface: #ffffff;
+  --subtle: #eef0f3;
+  --line: #e6e8ec;
+  --line-strong: #d5d8de;
+  --text: #232838; /* navy ink for headings and numbers */
+  --body: #3b4152;
+  --muted: #5f6577;
+  --faint: #959aa8;
+
+  --accent: #3d5bd9;
+  --accent-hover: #3249b8;
+  --accent-soft: #eaeefc;
+  --accent-text: #243a8f;
+  --on-accent: #ffffff;
+
+  --ok: #15803d;
+  --ok-soft: #e7f6ec;
+  --warn: #a16207;
+  --warn-soft: #fbf3dc;
+  --bad: #b4232c;
+  --bad-soft: #fbe9ea;
+
+  /* Chart series (pastel, as in the reference) */
+  --series-1: #6cb0f0;
+  --series-2: #f1e07f;
+  --series-3: #eec3c9;
+
+  /* Frosted-glass sidebar */
+  --glass-from: rgb(255 255 255 / 0.72);
+  --glass-to: rgb(236 239 245 / 0.62);
+  --glass-edge: rgb(255 255 255 / 0.9);
+  --glass-active: #ffffff;
+
+  --shadow: 0 1px 2px rgb(30 35 55 / 0.04), 0 2px 8px -2px rgb(30 35 55 / 0.05);
+  --shadow-lg: 0 16px 40px -12px rgb(30 35 55 / 0.22), 0 2px 6px rgb(30 35 55 / 0.06);
 }
+
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #161615;
-    --panel: #1f1f1d;
-    --text: #ececea;
-    --muted: #9c9c96;
-    --line: #2f2f2c;
-    --accent: #7c95f2;
+    --canvas: #0e1014;
+    --bg: #121419;
+    --surface: #191c22;
+    --subtle: #20242c;
+    --line: #262a33;
+    --line-strong: #343945;
+    --text: #eceef3;
+    --body: #cfd3dc;
+    --muted: #a3a8b6;
+    --faint: #6e7381;
+
+    --accent: #8ea2ff;
+    --accent-hover: #b1bfff;
+    --accent-soft: #1f2640;
+    --accent-text: #c7d0ff;
+    --on-accent: #10131a;
+
+    --ok: #4ade80;
+    --ok-soft: #13261a;
+    --warn: #f5c451;
+    --warn-soft: #2b2412;
+    --bad: #f58a8f;
+    --bad-soft: #2e1719;
+
+    --series-1: #5a9ee0;
+    --series-2: #d9c561;
+    --series-3: #c98f98;
+
+    --glass-from: rgb(30 33 41 / 0.72);
+    --glass-to: rgb(20 22 28 / 0.6);
+    --glass-edge: rgb(255 255 255 / 0.06);
+    --glass-active: rgb(255 255 255 / 0.08);
+
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.35);
+    --shadow-lg: 0 16px 40px -12px rgb(0 0 0 / 0.7);
   }
 }
-* { box-sizing: border-box; }
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-subtle: var(--subtle);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-text: var(--text);
+  --color-body: var(--body);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-text: var(--accent-text);
+  --color-on-accent: var(--on-accent);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-series-1: var(--series-1);
+  --color-series-2: var(--series-2);
+  --color-series-3: var(--series-3);
+  --color-glass-active: var(--glass-active);
+  --shadow-card: var(--shadow);
+  --shadow-pop: var(--shadow-lg);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+html {
+  color-scheme: light dark;
+}
 body {
-  margin: 0;
-  background: var(--bg);
+  background: var(--canvas);
+  color: var(--body);
+  font-family: var(--font-sans);
+  font-size: 14.5px;
+  line-height: 1.5;
+  /* Inter's optical sizes: large text picks up the tighter Display cut automatically. */
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+h3 {
   color: var(--text);
-  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
 }
-.shell { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
-.sidebar { border-right: 1px solid var(--line); padding: 24px 16px; background: var(--panel); }
-.brand { font-weight: 650; margin-bottom: 24px; }
-.brand small { display: block; color: var(--muted); font-weight: 400; }
-.nav a {
-  display: block; padding: 8px 10px; border-radius: 8px;
-  color: var(--text); text-decoration: none;
+::selection {
+  background: var(--accent-soft);
 }
-.nav a:hover { background: var(--line); }
-main { padding: 32px 40px; max-width: 960px; }
-h1 { font-size: 22px; margin: 0 0 4px; }
-.lead { color: var(--muted); margin: 0 0 24px; }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
-.card { border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
-.card h2 { font-size: 15px; margin: 0 0 8px; }
-.card ul { margin: 0; padding-left: 18px; color: var(--muted); }
-.empty { border: 1px dashed var(--line); border-radius: 10px; padding: 24px; color: var(--muted); }
-.chip { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--line); margin: 8px 4px 0 0; }
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/*
+ * Frosted glass: a translucent pane with a bright top edge and hairline border.
+ */
+.glass {
+  background: linear-gradient(160deg, rgb(255 255 255 / 0.62), rgb(255 255 255 / 0.3));
+  backdrop-filter: blur(26px) saturate(1.9);
+  -webkit-backdrop-filter: blur(26px) saturate(1.9);
+  border: 1px solid rgb(255 255 255 / 0.75);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.95),
+    inset 0 -1px 0 rgb(255 255 255 / 0.25),
+    0 18px 40px -18px rgb(40 50 90 / 0.35),
+    0 2px 6px rgb(40 50 90 / 0.06);
+}
+.glass-bar {
+  background: rgb(255 255 255 / 0.6);
+  backdrop-filter: blur(22px) saturate(1.8);
+  -webkit-backdrop-filter: blur(22px) saturate(1.8);
+}
+.canvas-wash {
+  background: linear-gradient(180deg, #e9ecf3, #eef0f5);
+}
+@media (prefers-color-scheme: dark) {
+  .glass {
+    background: linear-gradient(160deg, rgb(52 57 72 / 0.5), rgb(24 27 35 / 0.38));
+    border-color: rgb(255 255 255 / 0.12);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.14),
+      0 18px 40px -18px rgb(0 0 0 / 0.8);
+  }
+  .glass-bar {
+    background: rgb(25 28 34 / 0.6);
+  }
+  .canvas-wash {
+    background: linear-gradient(180deg, #0c0e12, #101217);
+  }
+}
