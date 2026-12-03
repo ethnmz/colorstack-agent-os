@@ -39,12 +39,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="en" className={inter.variable}>
       <body className="canvas-wash">
-        <div className="aurora hidden md:block" aria-hidden>
-          <span className="a1" />
-          <span className="a2" />
-          <span className="a3" />
-          <span className="a4" />
-        </div>
         <div className="relative md:grid md:min-h-screen md:grid-cols-[296px_1fr]">
           <aside className="glass sticky top-3 z-20 m-3 mr-0 hidden h-[calc(100vh-24px)] flex-col rounded-[22px] px-4 pb-4 pt-5 md:flex">
             <div className="mb-7 flex items-center gap-2.5 px-2.5">

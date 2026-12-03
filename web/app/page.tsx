@@ -1,10 +1,9 @@
 import Link from "next/link";
 import { ArrowRight, Gavel, MessagesSquare } from "lucide-react";
 import type { ReactNode } from "react";
-import { ActivityChart } from "@/components/ActivityChart";
 import { Badge, Card, RoleAvatar, SampleBadge, cx } from "@/components/ui";
 import { EventsCard, TaskRow } from "@/components/Week";
-import { getAudit, getConnections, getDailyActivity, getDrafts, getThisWeek } from "@/lib/api";
+import { getAudit, getConnections, getDrafts, getThisWeek } from "@/lib/api";
 import { daysUntil, formatDay, hoursSince, timeAgo } from "@/lib/format";
 import { OFFICER_KEYS, ROLES } from "@/lib/roles";
 import { currentRole } from "@/lib/session";
@@ -130,14 +129,13 @@ function greeting() {
 
 export default async function Overview() {
   const role = await currentRole();
-  const [week, drafts, activity, audit, connections] = await Promise.all([
+  const [week, drafts, audit, connections] = await Promise.all([
     getThisWeek(),
     getDrafts(),
-    getDailyActivity(90),
     getAudit(),
     getConnections(),
   ]);
-  const sample = week.sample || drafts.sample || activity.sample || audit.sample || connections.sample;
+  const sample = week.sample || drafts.sample || audit.sample || connections.sample;
 
   const meeting = week.data.meeting;
   const items = week.data.items;
@@ -254,8 +252,10 @@ export default async function Overview() {
             </ul>
           </Panel>
 
-          <Panel title="Agent activity" sub="Drafts the agents made, by day">
-            <ActivityChart data={activity.data} height={220} />
+          <Panel title="Coming up" action={<PanelLink href="/week">This week</PanelLink>}>
+            <div className="-mx-5 -mb-5 border-t border-line [&>div]:rounded-none [&>div]:border-0 [&>div]:shadow-none">
+              <EventsCard events={events} />
+            </div>
           </Panel>
 
           <div className="grid gap-5 md:grid-cols-2">
@@ -326,12 +326,6 @@ export default async function Overview() {
                 </li>
               ))}
             </ul>
-          </Panel>
-
-          <Panel title="Coming up" action={<PanelLink href="/week">This week</PanelLink>}>
-            <div className="-mx-5 -mb-5 border-t border-line [&>div]:rounded-none [&>div]:border-0 [&>div]:shadow-none">
-              <EventsCard events={events} />
-            </div>
           </Panel>
 
           <Panel title="Connections" sub="Club accounts the agents use">
