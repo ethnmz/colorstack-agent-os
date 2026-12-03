@@ -1,0 +1,18 @@
+# Fly.io config for the Agent OS backend. It runs in the same Fly org as the
+# Stack bot so the two reach each other over the private network
+# (tamu-colorstack-stack.internal and colorstack-agent-os.internal).
+app = "colorstack-agent-os"
+primary_region = "dfw"
+
+[build]
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "off"  # it polls Notion and Gmail on a schedule
+  auto_start_machines = true
+  min_machines_running = 1
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
