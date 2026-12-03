@@ -13,6 +13,9 @@ Built solo by Ethan (Secretary). Plan doc: https://claude.ai/artifact/W1XhYmUE8y
 
 ## Commands
 - Backend tests: `cd backend && pip install -e '.[dev]' && pytest -q`
+- Migrations: `cd backend && python -m app.migrate` (needs DATABASE_URL)
+- Ingest: `cd backend && python -m app.ingest [--dry-run]`
+- Postgres tests run only with TEST_DATABASE_URL set (CI provides one)
 - Backend dev server: `cd backend && uvicorn app.main:app --reload`
 - Web: `cd web && npm install && npm run dev` (build check: `npm run build`)
 
@@ -26,7 +29,7 @@ Built solo by Ethan (Secretary). Plan doc: https://claude.ai/artifact/W1XhYmUE8y
 - Every model call and every write goes to `audit_log`.
 
 ## Build plan
-Week 1 scaffold (done) · 2 memory ingest · 3 extraction backtest on all 12 Fall 2026
+Week 1 scaffold (done) · 2 memory ingest (done) · 3 extraction backtest on all 12 Fall 2026
 meetings · 4 drafts, approvals, Stack bridge cog · 5 web screens with real data and
 sign-in · 6 inbox watcher and Ask · 7 dry run and go-live. If behind, cut Ask, then the
 Agents screen, then email reply drafting. Never cut the pipeline.

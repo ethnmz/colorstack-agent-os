@@ -39,6 +39,14 @@ def list_agents() -> list[dict]:
     ]
 
 
+@app.post("/api/ingest", dependencies=[Depends(require_api_key)])
+async def trigger_ingest(dry_run: bool = False, settings: Settings = Depends(get_settings)) -> dict:
+    from app.ingest import run_with_settings
+
+    report = await run_with_settings(settings, dry_run=dry_run)
+    return report.as_dict()
+
+
 @app.post("/webhooks/stack", status_code=202)
 async def stack_webhook(request: Request, settings: Settings = Depends(get_settings)) -> dict:
     if not settings.stack_bridge_secret:

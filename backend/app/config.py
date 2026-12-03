@@ -24,6 +24,15 @@ class Settings(BaseSettings):
     notion_officers_db_id: str | None = None
     notion_events_db_id: str | None = None
 
+    # Google (club account only). Refresh token comes from a one-time OAuth
+    # consent as the club account; see SETUP.md.
+    google_client_id: str | None = None
+    google_client_secret: str | None = None
+    google_refresh_token: str | None = None
+    google_calendar_id: str = "primary"
+    club_email: str | None = None  # the shared club Gmail address
+    gmail_query: str = "newer_than:60d -category:promotions -category:social"
+
     # Stack bot bridge. On Fly this is the private address, for example
     # http://tamu-colorstack-stack.internal:8080
     stack_bridge_url: str | None = None
