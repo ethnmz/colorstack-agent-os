@@ -84,3 +84,13 @@ async def test_stack_client_signs_and_sends_idempotency_key():
 def test_stack_client_needs_settings():
     with pytest.raises(StackDisabled):
         StackClient(Settings())
+
+
+def test_poll_options_capped_at_discord_limit():
+    from pydantic import ValidationError
+
+    from app.bridge_contract import PollRequest
+
+    PollRequest(channel="general", question="Co-ed or men's?", options=["Co-ed", "x" * 55])
+    with pytest.raises(ValidationError):
+        PollRequest(channel="general", question="Co-ed or men's?", options=["Co-ed", "x" * 56])

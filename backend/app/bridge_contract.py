@@ -11,7 +11,7 @@ Every request is signed:
 """
 
 from datetime import datetime
-from typing import Literal
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, Field
 
@@ -63,7 +63,8 @@ class PollRequest(BaseModel):
 
     channel: str
     question: str = Field(max_length=300)
-    options: list[str] = Field(min_length=2, max_length=10)
+    # Discord caps each poll answer at 55 characters; Stack rejects longer ones.
+    options: list[Annotated[str, Field(min_length=1, max_length=55)]] = Field(min_length=2, max_length=10)
     closes_at: datetime | None = None
 
 
