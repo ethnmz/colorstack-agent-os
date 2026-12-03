@@ -1,6 +1,6 @@
 // Sample data shown until the backend serves these endpoints (weeks 2 to 6).
 // Everything here is clearly labelled "Sample data" in the UI.
-import type { AgentActivity, Alert, Answer, AuditEntry, DailyActivity, Draft, RoleKey, ThisWeek } from "./types";
+import type { AgentActivity, Alert, Answer, AuditEntry, Connection, DailyActivity, Draft, RoleKey, ThisWeek } from "./types";
 
 const DAY = 86_400_000;
 // `hour` is club time (College Station, UTC-6 in winter).
@@ -187,4 +187,11 @@ export const sampleAudit = (): AuditEntry[] => [
   { id: "l9", at: hoursAgo(40), actor: "chief_of_staff", action: "Processed a meeting", detail: "Fall 26 #12: 3 decisions, 3 events, 10 tasks, 2 follow-ups", model: "claude-opus-5-5", cost_usd: 0.0412 },
   { id: "l10", at: hoursAgo(41), actor: "chief_of_staff", action: "Read new pages into memory", detail: "4 Notion pages, 12 emails" },
   { id: "l11", at: hoursAgo(70), actor: "treasurer", action: "Rejected a funding email draft", detail: "Spring kickoff request" },
+];
+
+export const sampleConnections = (): Connection[] => [
+  { service: "notion", label: "Notion", status: "ok", last_sync_at: hoursAgo(0.2) },
+  { service: "calendar", label: "Google Calendar", status: "ok", last_sync_at: hoursAgo(0.5) },
+  { service: "gmail", label: "Club Gmail", status: "stale", last_sync_at: hoursAgo(7), note: "Last sync 7 hours ago" },
+  { service: "stack", label: "Stack bot", status: "not_connected", last_sync_at: null, note: "Bridge arrives in week 4" },
 ];

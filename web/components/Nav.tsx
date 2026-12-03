@@ -174,7 +174,7 @@ const TABS = [
 export function MobileTabBar({ pendingCount }: { pendingCount: number }) {
   const pathname = usePathname();
   return (
-    <nav className="glass fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-line pb-[env(safe-area-inset-bottom)] md:hidden">
+    <nav className="glass-bar fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-line pb-[env(safe-area-inset-bottom)] md:hidden">
       {TABS.map(({ href, label, icon: Icon, match }) => {
         const active = match(pathname);
         return (

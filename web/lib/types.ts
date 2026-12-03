@@ -119,3 +119,12 @@ export type AuditEntry = {
   model?: string | null;
   cost_usd?: number | null;
 };
+
+/** Sync state of one club account the agents read from or write to. */
+export type Connection = {
+  service: "notion" | "gmail" | "calendar" | "drive" | "stack";
+  label: string;
+  status: "ok" | "stale" | "error" | "not_connected";
+  last_sync_at: string | null;
+  note?: string;
+};

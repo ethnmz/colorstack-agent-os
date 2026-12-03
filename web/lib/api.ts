@@ -7,6 +7,7 @@ import "server-only";
 import {
   sampleActivity,
   sampleAudit,
+  sampleConnections,
   sampleDailyActivity,
   sampleAlerts,
   sampleAnswer,
@@ -19,6 +20,7 @@ import type {
   Alert,
   Answer,
   AuditEntry,
+  Connection,
   DailyActivity,
   Draft,
   Loaded,
@@ -101,6 +103,10 @@ export function getDailyActivity(days = 90): Promise<Loaded<DailyActivity[]>> {
 
 export function getAudit(): Promise<Loaded<AuditEntry[]>> {
   return load("/api/audit?limit=50", sampleAudit);
+}
+
+export function getConnections(): Promise<Loaded<Connection[]>> {
+  return load("/api/connections", sampleConnections);
 }
 
 // Writes --------------------------------------------------------------------

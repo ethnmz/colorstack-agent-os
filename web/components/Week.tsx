@@ -39,7 +39,7 @@ export function EventsCard({ events }: { events: Item[] }) {
       <ul className="divide-y divide-line">
         {events.map((e) => (
           <li key={e.id} className="flex gap-3 px-4 py-3">
-            <div className="flex w-11 shrink-0 flex-col items-center rounded-xl bg-accent-soft py-1 text-accent-text">
+            <div className="flex w-11 shrink-0 flex-col items-center self-start rounded-xl bg-accent-soft py-1 text-accent-text">
               <span className="text-[10.5px] font-semibold uppercase">{formatDay(e.starts_at!).split(",")[0]}</span>
               <span className="text-[17px] font-semibold leading-tight">{formatDay(e.starts_at!).split(" ").pop()}</span>
             </div>

@@ -25,7 +25,7 @@ function niceMax(n: number) {
 const monthFmt = new Intl.DateTimeFormat("en-US", { month: "long", timeZone: "UTC" });
 const dayFmt = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
 
-export function ActivityChart({ data }: { data: DailyActivity[] }) {
+export function ActivityChart({ data, height = 300 }: { data: DailyActivity[]; height?: number }) {
   const [range, setRange] = useState<(typeof RANGES)[number]["key"]>("1M");
   const [hover, setHover] = useState<number | null>(null);
   const days = RANGES.find((r) => r.key === range)!.days;
@@ -53,7 +53,7 @@ export function ActivityChart({ data }: { data: DailyActivity[] }) {
 
   return (
     <div>
-      <div className="mb-7 flex flex-wrap items-center justify-between gap-4">
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
         <div className="flex gap-2" role="group" aria-label="Range">
           {RANGES.map((r) => (
             <button
@@ -72,7 +72,7 @@ export function ActivityChart({ data }: { data: DailyActivity[] }) {
             </button>
           ))}
         </div>
-        <ul className="flex flex-wrap items-center gap-x-7 gap-y-1 text-[15px] text-muted">
+        <ul className="flex flex-wrap items-center gap-x-5 gap-y-1 text-[13.5px] text-muted">
           {SERIES.map((s) => (
             <li key={s.key} className="flex items-center gap-2.5">
               <span className={cx("h-2 w-2 rounded-[3px]", s.color)} />
@@ -84,7 +84,7 @@ export function ActivityChart({ data }: { data: DailyActivity[] }) {
         </ul>
       </div>
 
-      <div className="relative h-[300px] pl-9">
+      <div className="relative pl-9" style={{ height }}>
         {/* Gridlines and y-axis labels */}
         {ticks.map((t, i) => (
           <div

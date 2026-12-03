@@ -25,6 +25,7 @@ export function roleTitle(key: RoleKey | null | undefined): string {
 export function initials(title: string): string {
   return title
     .split(" ")
+    .filter((w) => /^[A-Z]/.test(w)) // "Chief of Staff" -> CS
     .map((w) => w[0])
     .join("")
     .slice(0, 2)
